@@ -81,11 +81,12 @@ int main(int argc, char *argv[])
     //     printDuration("Ядро рельефа + уменьшение в 2 раза + бинаризация + эрозия за ", duration_cast<milliseconds>(end - start));
     auto start = high_resolution_clock::now();
     BMPImage result_cuda = IMGProcessorCUDA::applyEmbossFilterCUDA(image);
+    BMPImage final = IMGProcessorCUDA::downsampleCUDA(result_cuda);
     auto end = high_resolution_clock::now();
     cout << "CUDA: " << duration_cast<milliseconds>(end - start).count() << " ms" << endl;
     // Сохранение результата
     // cout << "\nСохранение результата..." << endl;
-    if (!result_cuda.save(outputPath))
+    if (!final.save(outputPath))
     {
         return 1;
     }
