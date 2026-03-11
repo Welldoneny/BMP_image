@@ -1,0 +1,6 @@
+.vscode/
+assets/
+obj/
+ImageProcessing
+makeEditor.sh
+test.sh
