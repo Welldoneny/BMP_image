@@ -57,36 +57,20 @@ int main(int argc, char *argv[])
     {
         return 1;
     }
-    // auto end = high_resolution_clock::now();
-
-    //     auto start = high_resolution_clock::now();
-    //     // Применение фильтра рельефа
-    //     //cout << "\nПрименение фильтра рельефа (" << numThreads << " потоков)..." << endl;
-    //     BMPImage embossed = IMGProcessor::applyEmbossFilterParallel(image, numThreads);
-
-    //     // Уменьшение масштаба
-    //     //cout << "\nУменьшение масштаба в 2 раза (" << numThreads << " потоков)..." << endl;
-
-    //     BMPImage result = IMGProcessor::downSampleParallel(embossed, numThreads);
-    //     //printDuration("Фильтр рельефа и уменьшение в 2 раза", duration_cast<milliseconds>(end - start));
-
-    // // Бинаризация и эрозия
-    //     //cout << "\nПрименение бинаризации и эрозии (" << numThreads << " потоков)..." << endl;
-    //     int threshold = 128;
-    //     //start = high_resolution_clock::now();
-    //     BMPImage result2 = IMGProcessor::binarizeAndErodeParallel(result, numThreads, threshold);
-
-    //     auto end = high_resolution_clock::now();
-    //     cout << "При числе потоков = " << numThreads << endl;
-    //     printDuration("Ядро рельефа + уменьшение в 2 раза + бинаризация + эрозия за ", duration_cast<milliseconds>(end - start));
     auto start = high_resolution_clock::now();
-    BMPImage result_cuda = IMGProcessorCUDA::applyEmbossFilterCUDA(image);
-    BMPImage final = IMGProcessorCUDA::downsampleCUDA(result_cuda);
+
+    //BMPImage embossed = IMGProcessor::applyEmbossFilterParallel(image, numThreads);
+
+    BMPImage result = IMGProcessor::downSampleParallel(image, numThreads);
+    int threshold = 128;
+
+    //BMPImage result2 = IMGProcessor::binarizeAndErodeParallel(result, numThreads, threshold);
+
     auto end = high_resolution_clock::now();
-    cout << "CUDA: " << duration_cast<milliseconds>(end - start).count() << " ms" << endl;
-    // Сохранение результата
-    // cout << "\nСохранение результата..." << endl;
-    if (!final.save(outputPath))
+    cout << "При числе потоков = " << numThreads << endl;
+    printDuration("Ядро рельефа + уменьшение в 2 раза + бинаризация + эрозия за ", duration_cast<milliseconds>(end - start));
+
+    if (!result.save(outputPath))
     {
         return 1;
     }
